@@ -1,8 +1,10 @@
 
 package com.esotericsoftware.kryo;
 
+import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
 
 import com.esotericsoftware.kryo.serialize.FieldSerializer;
 
@@ -12,5 +14,6 @@ import com.esotericsoftware.kryo.serialize.FieldSerializer;
  * @author Nathan Sweet <misc@n4te.com>
  */
 @Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.FIELD)
 public @interface NotNull {
 }
