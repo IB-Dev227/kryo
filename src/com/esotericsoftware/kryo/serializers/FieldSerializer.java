@@ -11,11 +11,11 @@ import java.util.PriorityQueue;
 
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.KryoException;
-import com.esotericsoftware.kryo.KryoInput;
-import com.esotericsoftware.kryo.KryoOutput;
 import com.esotericsoftware.kryo.NotNull;
 import com.esotericsoftware.kryo.Registration;
 import com.esotericsoftware.kryo.Serializer;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 import com.esotericsoftware.reflectasm.FieldAccess;
 
 import static com.esotericsoftware.minlog.Log.*;
@@ -139,7 +139,7 @@ public class FieldSerializer extends Serializer {
 		rebuildCachedFields();
 	}
 
-	public void write (Kryo kryo, KryoOutput output, Object object) {
+	public void write (Kryo kryo, Output output, Object object) {
 		for (int i = 0, n = fields.length; i < n; i++) {
 			CachedField cachedField = fields[i];
 			try {
@@ -183,7 +183,7 @@ public class FieldSerializer extends Serializer {
 		if (TRACE) trace("kryo", "Wrote object: " + object);
 	}
 
-	public Object read (Kryo kryo, KryoInput input, Class type) {
+	public Object read (Kryo kryo, Input input, Class type) {
 		Object object = newInstance(kryo, input, type);
 		for (int i = 0, n = fields.length; i < n; i++) {
 			CachedField cachedField = fields[i];
