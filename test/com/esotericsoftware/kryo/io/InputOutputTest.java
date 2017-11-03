@@ -875,8 +875,7 @@ public class InputOutputTest extends KryoTestCase {
 		try {
 			new Output(bufferSize, maxBufferSize);
 			fail("Expecting IllegalArgumentException not thrown");
-		} catch (IllegalArgumentException e) {
-			// This exception is expected
+		} catch (IllegalArgumentException expected) {
 		}
 	}
 
@@ -890,8 +889,7 @@ public class InputOutputTest extends KryoTestCase {
 		try {
 			output.setBuffer(new byte[bufferSize], maxBufferSize);
 			fail("Expecting IllegalArgumentException not thrown");
-		} catch (IllegalArgumentException e) {
-			// This exception is expected
+		} catch (IllegalArgumentException expected) {
 		}
 
 	}
