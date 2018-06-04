@@ -26,11 +26,13 @@ import com.esotericsoftware.kryo.serializers.FieldSerializer.CachedField;
 import com.esotericsoftware.kryo.util.Generics.GenericType;
 import com.esotericsoftware.reflectasm.FieldAccess;
 
-/*** Read and write a non-primitive field using ReflectASM.
+import java.lang.reflect.Field;
+
+/*** Read and write a non-primitive field using ReflectASM bytecode generation.
  * @author Nathan Sweet */
 class AsmField extends ReflectField {
-	public AsmField (FieldSerializer serializer, GenericType genericType) {
-		super(serializer, genericType);
+	public AsmField (Field field, FieldSerializer serializer, GenericType genericType) {
+		super(field, serializer, genericType);
 	}
 
 	public Object get (Object object) throws IllegalAccessException {
@@ -55,6 +57,10 @@ class AsmField extends ReflectField {
 	}
 
 	final static class IntAsmField extends CachedField {
+		public IntAsmField (Field field) {
+			super(field);
+		}
+
 		public void write (Output output, Object object) {
 			if (varInt)
 				output.writeVarInt(access.getInt(object, accessIndex), false);
@@ -75,6 +81,10 @@ class AsmField extends ReflectField {
 	}
 
 	final static class FloatAsmField extends CachedField {
+		public FloatAsmField (Field field) {
+			super(field);
+		}
+
 		public void write (Output output, Object object) {
 			output.writeFloat(access.getFloat(object, accessIndex));
 		}
@@ -89,6 +99,10 @@ class AsmField extends ReflectField {
 	}
 
 	final static class ShortAsmField extends CachedField {
+		public ShortAsmField (Field field) {
+			super(field);
+		}
+
 		public void write (Output output, Object object) {
 			output.writeShort(access.getShort(object, accessIndex));
 		}
@@ -103,6 +117,10 @@ class AsmField extends ReflectField {
 	}
 
 	final static class ByteAsmField extends CachedField {
+		public ByteAsmField (Field field) {
+			super(field);
+		}
+
 		public void write (Output output, Object object) {
 			output.writeByte(access.getByte(object, accessIndex));
 		}
@@ -117,6 +135,10 @@ class AsmField extends ReflectField {
 	}
 
 	final static class BooleanAsmField extends CachedField {
+		public BooleanAsmField (Field field) {
+			super(field);
+		}
+
 		public void write (Output output, Object object) {
 			output.writeBoolean(access.getBoolean(object, accessIndex));
 		}
@@ -131,6 +153,10 @@ class AsmField extends ReflectField {
 	}
 
 	final static class CharAsmField extends CachedField {
+		public CharAsmField (Field field) {
+			super(field);
+		}
+
 		public void write (Output output, Object object) {
 			output.writeChar(access.getChar(object, accessIndex));
 		}
@@ -145,6 +171,10 @@ class AsmField extends ReflectField {
 	}
 
 	final static class LongAsmField extends CachedField {
+		public LongAsmField (Field field) {
+			super(field);
+		}
+
 		public void write (Output output, Object object) {
 			if (varInt)
 				output.writeVarLong(access.getLong(object, accessIndex), false);
@@ -165,6 +195,10 @@ class AsmField extends ReflectField {
 	}
 
 	final static class DoubleAsmField extends CachedField {
+		public DoubleAsmField (Field field) {
+			super(field);
+		}
+
 		public void write (Output output, Object object) {
 			output.writeDouble(access.getDouble(object, accessIndex));
 		}
@@ -179,6 +213,10 @@ class AsmField extends ReflectField {
 	}
 
 	final static class StringAsmField extends CachedField {
+		public StringAsmField (Field field) {
+			super(field);
+		}
+
 		public void write (Output output, Object object) {
 			output.writeString(access.getString(object, accessIndex));
 		}
