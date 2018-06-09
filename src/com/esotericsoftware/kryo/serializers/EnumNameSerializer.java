@@ -29,8 +29,8 @@ import com.esotericsoftware.kryo.io.Output;
 public class EnumNameSerializer extends ImmutableSerializer<Enum> {
 	private final Class<? extends Enum> enumType;
 
-	public EnumNameSerializer (Class<? extends Enum> type) {
-		this.enumType = type;
+	public EnumNameSerializer (Class<? extends Enum> enumType) {
+		this.enumType = enumType;
 	}
 
 	public void write (Kryo kryo, Output output, Enum object) {
